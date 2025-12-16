@@ -1,0 +1,247 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<nav class="navbar navbar-expand-lg py-2 navbar-dark bg-dark shadow-sm">
+  <div class="container">
+      <!-- Logo/Brand -->
+      <a href="#" class="navbar-brand">
+          <span class="fw-bold">Sistema de reconocimiento facial</span>
+      </a>
+      <span class="nav-link me-3 text-light">
+        <i class="fas fa-user me-1"></i>
+        {{ session.get('username', '') }}
+    </span>
+      <!-- Enlaces de navegación -->
+      <div class="navbar-nav ms-auto">
+          {% if page == 'fr_page' %}
+          <a href="{{ url_for('home') }}" class="nav-link me-3">
+            <i class="fas fa-home me-1"></i>
+              Inicio
+          </a>
+          {% endif %}
+          
+          <a href="{{ url_for('logout') }}" class="nav-link text-danger">
+            <i class="fas fa-sign-out-alt me-1"></i>
+              Cerrar Sesión
+          </a>
+      </div>
+  </div>
+</nav>
+
+<style>
+    body {
+        background: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .navbar {
+        background: linear-gradient(145deg, #1a1e21, #212529) !important;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-link {
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 0.5rem 1rem;
+    }
+    
+    .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+        background: #fff;
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+        width: 80%;
+    }
+    
+    .nav-link.text-light {
+    cursor: default;
+    }
+
+    .nav-link.text-light:hover::after {
+        width: 0;  /* Evita la línea de subrayado en el nombre de usuario */
+    }
+
+    .nav-link.text-light i {
+        color: #28a745;  /* Color verde para el ícono de usuario */
+    }
+
+    .card {
+        border: none;
+        transition: all 0.3s ease;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    }
+    
+    .page-header {
+        position: relative;
+        padding-bottom: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .page-header h3 {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.8rem;
+    }
+    
+    .page-header::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100px;
+        height: 3px;
+        background: linear-gradient(90deg, #28a745, #218838);
+        border-radius: 2px;
+    }
+    
+    .btn {
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-success {
+        background: linear-gradient(145deg, #28a745, #218838);
+        border: none;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.2);
+    }
+    
+    .btn-success:hover {
+        background: linear-gradient(145deg, #218838, #1e7e34);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+    }
+    
+    .btn-info {
+        background: linear-gradient(145deg, #0d6efd, #0a58ca);
+        border: none;
+        box-shadow: 0 4px 15px rgba(13, 110, 253, 0.2);
+        color: white;
+    }
+    
+    .btn-info:hover {
+        background: linear-gradient(145deg, #0a58ca, #084298);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(13, 110, 253, 0.3);
+        color: white;
+    }
+
+    .btn-danger {
+        background: linear-gradient(145deg, #dc3545, #c82333);
+        border: none;
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .btn-danger:hover {
+        background: linear-gradient(145deg, #c82333, #bd2130);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+    }
+    
+    .table {
+        border-radius: 10px;
+        overflow: hidden;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+    
+    .table thead th {
+        background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+        border-bottom: 2px solid #dee2e6;
+        font-weight: 600;
+        color: #495057;
+        padding: 15px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+    
+    .table tbody tr:hover {
+        background-color: rgba(248, 249, 250, 0.7);
+        transform: scale(1.01);
+    }
+
+    .table td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+    
+    .badge {
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .badge.bg-success {
+        background: linear-gradient(145deg, #28a745, #218838) !important;
+        box-shadow: 0 2px 10px rgba(40, 167, 69, 0.2);
+    }
+    
+    .badge.bg-secondary {
+        background: linear-gradient(145deg, #6c757d, #5a6268) !important;
+        box-shadow: 0 2px 10px rgba(108, 117, 125, 0.2);
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 0.875rem;
+    }
+
+    /* Animaciones */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        animation: fadeIn 0.5s ease-out forwards;
+    }
+
+    /* Responsividad mejorada */
+    @media (max-width: 768px) {
+        .btn-lg {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        .table thead th {
+            font-size: 0.8rem;
+            padding: 10px;
+        }
+        
+        .table td {
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+    }
+</style>
